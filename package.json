@@ -1,0 +1,21 @@
+{
+  "name": "tg-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wrapped-style year in review for Telegram, built from the Telegram Desktop data export.",
+  "license": "MIT",
+  "author": "mochensky",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mochensky/tg-wrapped.git"
+  },
+  "homepage": "https://mochensky.github.io/tg-wrapped/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "sample": "node tools/make-sample.mjs --out sample",
+    "demo": "node tools/make-sample.mjs --out sample --avatar tools/demo/avatar.jpg --username mochensky"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
