@@ -58,7 +58,7 @@ button { font: inherit; color: inherit; }
   display: grid;
   place-items: center;
   overflow: hidden;
-  padding: 48px 24px;
+  padding: 48px 24px 96px;
 }
 
 .intake__backdrop {
@@ -252,7 +252,7 @@ button { font: inherit; color: inherit; }
   .years button, .year-select, .lang-switch button { font-size: 13px; padding: 6px 10px; }
   .round { width: 48px; height: 48px; }
   .pill { padding: 14px 22px; font-size: 16px; }
-  .intake { padding: 72px 18px 32px; }
+  .intake { padding: 72px 18px 96px; }
   .howto__body { padding: 14px 16px; }
   .photos { padding: 18px; }
   .peer { flex-wrap: wrap; }
@@ -353,3 +353,23 @@ button { font: inherit; color: inherit; }
 }
 .lang-switch button.is-active { background: #fff; color: #111; }
 .lang-switch--floating { position: fixed; top: 16px; right: 16px; z-index: 5; }
+
+.credit {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+
+.credit:hover { color: var(--text); background: rgba(255, 255, 255, 0.16); }
