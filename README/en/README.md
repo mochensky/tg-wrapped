@@ -24,19 +24,20 @@ A year in review for [Telegram](https://telegram.org). [tg-wrapped](https://moch
   - [Limitations](#limitations)
   - [Privacy](#privacy)
 - **Development**
-  - [Project structure](#project-structure)
   - [Building](#building)
   - [Demo data](#demo-data)
   - [GitHub Pages](#github-pages)
+  - [Project structure](#project-structure)
 
 ## Features
 
-- View up to 13 cards for any year in the export, from your longest messaging streak to your most frequent words and emoji.
-- Switch between English and Russian at any time.
-- Use the name, username and profile photo from your export and add photos for contacts and groups.
-- Blur other people's names and photos before sharing. The word rankings mask profanity with an asterisk.
-- Download one card or the full set as 1080×1920 PNG images.
-- Run the app locally from a single HTML file.
+- **Year in review** - up to 13 cards for any year in the export, including your longest messaging streak, top chats, words and emoji.
+- **Languages** - switch between English and Russian for both the page and the cards.
+- **Profile photos** - use your name, username and photo from the export and add photos for contacts and groups.
+- **Anonymous mode** - blur the names and photos of other people and groups before sharing.
+- **Word rankings** - the profanity filter replaces one letter in each flagged word with an asterisk.
+- **Downloads** - save one card or the full set as 1080×1920 PNG images.
+- **Local use** - run the app from a single HTML file.
 
 ## Quick start
 
@@ -50,7 +51,7 @@ A year in review for [Telegram](https://telegram.org). [tg-wrapped](https://moch
 Use **Telegram Desktop** on a computer. In **Settings → Advanced → Export Telegram data**, choose what to include.
 
 | Export option | Selection | What it adds |
-| --- | --- | --- |
+|---|---|---|
 | Account information | Include | Your name, username and profile photo |
 | Personal chats | Include | Top contacts, message counts and reply times |
 | Private groups, Public groups | Optional | Your most active groups. **Only my messages** speeds up the export but leaves out your share of the conversation. |
@@ -85,7 +86,7 @@ If the export has no account information, the owner is guessed as the person who
 ## The cards
 
 | # | Card | What's on it |
-| --- | --- | --- |
+|---|---|---|
 | 1 | Cover | the year, your avatar, name and username |
 | 2 | Messages | messages sent, words, pages of a book, change from the previous year |
 | 3 | Months | messages by month, first text, peak hour and last text of a typical day, the busiest day |
@@ -168,31 +169,9 @@ The page and the cards are available in English and Russian, the switch is in th
 
 Your browser processes the export locally. The app uses no analytics. It loads fonts from Google Fonts and emoji images from jsDelivr.
 
-## Project structure
-
-```
-src/
-├── index.html        page markup
-├── styles.css        styles
-└── js/
-    ├── util.js       DOM builder and small helpers
-    ├── i18n.js       English and Russian strings and formatting
-    ├── emoji.js      Apple emoji pictures for the canvas
-    ├── text.js       message text, words, censoring, emoji
-    ├── loader.js     reading files and folders, merging exports
-    ├── stats.js      counting the statistics for a year
-    ├── draw.js       canvas drawing: backgrounds, text, blur, avatars
-    ├── cards.js      the cards
-    └── app.js        screens, viewer, saving
-tools/
-├── build.mjs         builds dist/tg-wrapped.html
-├── make-sample.mjs   generates a fake export
-└── demo/avatar.jpg   avatar for the demo export
-```
+## Building
 
 There are no dependencies and no bundler: `src/index.html` can be opened directly.
-
-## Building
 
 ```bash
 node tools/build.mjs
@@ -209,9 +188,9 @@ node tools/make-sample.mjs --out sample
 Generates a fake export with personal chats, groups, calls, stickers, voice messages and miscellaneous data. Options:
 
 | Option | Default | Description |
-| --- | --- | --- |
+|---|---|---|
 | `--out` | `sample` | output folder |
-| `--avatar` | | a picture to use as the profile photo |
+| `--avatar` | - | a picture to use as the profile photo |
 | `--username` | `demo` | the username of the fake account |
 
 The cards in this README are drawn from `node tools/make-sample.mjs --out sample --avatar tools/demo/avatar.jpg --username mochensky`.
@@ -219,3 +198,27 @@ The cards in this README are drawn from `node tools/make-sample.mjs --out sample
 ## GitHub Pages
 
 The workflow in `.github/workflows/pages.yml` builds the page on every push to `main` and publishes it. To turn it on, open **Settings → Pages** of the repository and choose **GitHub Actions** as the source. Besides `index.html`, the site also serves the single file at `/tg-wrapped.html`.
+
+## Project structure
+
+```
+├── src/
+│   ├── js/
+│   │   ├── app.js         - screens, card viewer and downloads
+│   │   ├── cards.js       - card layouts
+│   │   ├── draw.js        - canvas rendering, text, backgrounds, blur and avatars
+│   │   ├── emoji.js       - Apple emoji images for the canvas
+│   │   ├── i18n.js        - English and Russian translations and formatting
+│   │   ├── loader.js      - file and folder loading, merging exports
+│   │   ├── stats.js       - yearly statistics
+│   │   ├── text.js        - message text, word counts, profanity filter and emoji
+│   │   └── util.js        - DOM helpers
+│   ├── index.html         - page markup
+│   └── styles.css         - styles
+├── tools/
+│   ├── demo/
+│   │   └── avatar.jpg     - profile photo for the sample export
+│   ├── build.mjs          - builds dist/tg-wrapped.html
+│   └── make-sample.mjs    - sample export generator
+└── package.json
+```
