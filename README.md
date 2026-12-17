@@ -1,8 +1,16 @@
 # tg-wrapped
 
-Wrapped-style year in review for [Telegram](https://telegram.org): reads your Telegram Desktop data export right in the browser and turns it into 13 vertical story cards ready for TikTok, Reels and Stories.
+A year in review for [Telegram](https://telegram.org). [tg-wrapped](https://mochensky.github.io/tg-wrapped/) turns your Telegram Desktop export into up to 13 story cards showing who you talked to most, your busiest days and your favorite words and emoji.
 
-### [Open tg-wrapped](https://mochensky.github.io/tg-wrapped/)
+> [!NOTE]
+> This is an unofficial project with no affiliation to Telegram. Your export stays on your device.
+
+## Documentation
+
+- ### [English](README/en/README.md)
+- ### [Русский](README/ru/README.md)
+
+## Features
 
 <p>
   <img src="README/images/en-01.webp" width="160" alt="Cover">
@@ -12,39 +20,32 @@ Wrapped-style year in review for [Telegram](https://telegram.org): reads your Te
   <img src="README/images/en-13.webp" width="160" alt="The full picture">
 </p>
 
-## Documentation:
- - ### [English](README/en/README.md)
- - ### [Русский](README/ru/README.md)
+**Your year in numbers**
 
-## Features
+- Compare your message count with the previous year and see how many book pages your messages would fill.
+- Find your busiest month, your longest streak and the hours you usually text.
+- See who starts conversations more often, who replies faster and how much time you spent on calls.
+- Explore your top chats and groups, voice and video messages, favorite words, emoji and reactions.
 
 **Cards**
 
-- messages, words and characters you sent, compared with the previous year;
-- the loudest month, your daily routine, the longest streak and the whole year as a calendar;
-- person of the year: who texts first, who replies faster and how long you talked on calls;
-- top chats and groups, voice messages, video messages and calls;
-- word and emoji of the year, reactions to your messages and little habits;
-- a final card with every number at once.
-
-**Privacy**
-
-- everything is counted in the browser, the export never leaves your device;
-- anonymous mode blurs other people's names and photos right on the cards;
-- swear words in the top words are censored with an asterisk.
-
-**Other**
-
-- English and Russian, switchable at any moment;
-- your avatar is picked up from the export, photos for other people can be added by hand;
-- cards are saved as 1080×1920 PNG one by one or all at once;
-- the whole app is a single HTML file that can be shared as is.
+- Switch between years and view the cards in English or Russian.
+- Use your profile photo from the export and add photos for friends and groups.
+- Blur other people's names and photos with **Anonymous** mode. Your own name, username and photo stay visible.
+- Save individual cards or the full set as 1080×1920 PNG images for Stories, Reels or TikTok.
 
 ## Quick start
 
-Open the [website](https://mochensky.github.io/tg-wrapped/), export your data from Telegram Desktop as machine-readable JSON and choose the export folder. Which boxes to tick is described in the [documentation](README/en/README.md#exporting-your-data).
+1. In Telegram Desktop, go to **Settings → Advanced → Export Telegram data**.
+2. Select **Account information** and **Personal chats**. Choose **Machine-readable JSON** and start the export.
+3. [Open tg-wrapped](https://mochensky.github.io/tg-wrapped/), click **Choose export folder** and select the folder containing `result.json`.
+4. Pick a year, review the cards and click **Download card** or **download all cards**.
 
-Or build it yourself:
+See [Exporting your data](README/en/README.md#exporting-your-data) for group chats, sticker packs and year-to-year comparisons.
+
+## Running locally
+
+Open `src/index.html` directly in a desktop browser or build a single HTML file with Node.js 18 or later.
 
 ```bash
 git clone https://github.com/mochensky/tg-wrapped
@@ -52,11 +53,8 @@ cd tg-wrapped
 node tools/build.mjs
 ```
 
-The result is `dist/tg-wrapped.html`, open it in any desktop browser.
-
-> [!NOTE]
-> This is an unofficial project, it is not affiliated with Telegram.
+Open `dist/tg-wrapped.html` in your browser. To try it without your own messages, [generate a sample export](README/en/README.md#demo-data).
 
 ## License
 
-MIT
+[MIT](LICENSE)

@@ -1,13 +1,15 @@
 # tg-wrapped
 
-A Wrapped-style year in review for [Telegram](https://telegram.org). The page reads the data export of Telegram Desktop right in your browser, counts everything locally and draws 13 vertical 1080×1920 cards ready for TikTok, Reels and Stories.
+A year in review for [Telegram](https://telegram.org). [tg-wrapped](https://mochensky.github.io/tg-wrapped/) turns your Telegram Desktop export into up to 13 story cards showing who you talked to most, your busiest days and your favorite words and emoji.
 
-The website: [mochensky.github.io/tg-wrapped](https://mochensky.github.io/tg-wrapped/)
+> [!NOTE]
+> This is an unofficial project with no affiliation to Telegram. Your export stays on your device.
 
 ## Contents
 
 - **Getting started**
   - [Features](#features)
+  - [Quick start](#quick-start)
   - [Exporting your data](#exporting-your-data)
   - [Loading the export](#loading-the-export)
 - **Using the cards**
@@ -29,48 +31,39 @@ The website: [mochensky.github.io/tg-wrapped](https://mochensky.github.io/tg-wra
 
 ## Features
 
-- 13 cards: messages, months and daily routine, streak, person of the year, top chats, voice and calls, word of the year, little habits, emoji and reactions, groups, a summary and the full picture;
-- everything is counted in the browser, nothing is uploaded anywhere;
-- your avatar, name and username are taken from the export;
-- photos for other people and groups can be added by hand;
-- anonymous mode blurs other people's names and photos;
-- swear words stay in the top words but are censored with an asterisk;
-- English and Russian;
-- any year from the export can be shown;
-- cards are saved as PNG one by one or all at once;
-- the whole app builds into one HTML file.
+- View up to 13 cards for any year in the export, from your longest messaging streak to your most frequent words and emoji.
+- Switch between English and Russian at any time.
+- Use the name, username and profile photo from your export and add photos for contacts and groups.
+- Blur other people's names and photos before sharing. The word rankings mask profanity with an asterisk.
+- Download one card or the full set as 1080×1920 PNG images.
+- Run the app locally from a single HTML file.
+
+## Quick start
+
+1. In Telegram Desktop, go to **Settings → Advanced → Export Telegram data**.
+2. Select **Account information** and **Personal chats**. Choose **Machine-readable JSON** and start the export.
+3. [Open tg-wrapped](https://mochensky.github.io/tg-wrapped/), click **Choose export folder** and select the folder containing `result.json`.
+4. Pick a year, review the cards and click **Download card** or **download all cards**.
 
 ## Exporting your data
 
-The export is only available in **Telegram Desktop**, the phone apps can't do it. Open **Settings → Advanced → Export Telegram data**.
+Use **Telegram Desktop** on a computer. In **Settings → Advanced → Export Telegram data**, choose what to include.
 
-**Tick**
+| Export option | Selection | What it adds |
+| --- | --- | --- |
+| Account information | Include | Your name, username and profile photo |
+| Personal chats | Include | Top contacts, message counts and reply times |
+| Private groups, Public groups | Optional | Your most active groups. **Only my messages** speeds up the export but leaves out your share of the conversation. |
+| Miscellaneous data | Optional | Sticker packs you installed or created |
+| Bot chats, Private channels, Public channels | Skip | Leave these out to focus on conversations with people. |
+| Contacts list, Story archive, Music on Profile, Active sessions | Skip | The app doesn't use these records. |
+| Media export settings | Skip all | The message history already includes counts and durations. |
 
-| Option | Why |
-| --- | --- |
-| Account information | your name, @username and profile photos, the photo becomes your avatar on the cards |
-| Personal chats | the main source: who you talk to, how much and how fast you reply |
-
-**Optional**
-
-| Option | Why |
-| --- | --- |
-| Private groups, Public groups | adds the groups card. Keep **Only my messages** on if your groups are big: the export becomes many times faster, the card just won't show your share of each chat |
-| Miscellaneous data | the sticker packs you installed and made |
-
-**Leave off**
-
-| Option | Why |
-| --- | --- |
-| Bot chats, Private channels, Public channels | not conversations with people, they would only skew the numbers |
-| Contacts list, Story archive, Music on Profile, Active sessions | not used |
-| Everything in Media export settings | counts and durations are already in the text part of the export, media files only make it take hours and weigh gigabytes |
-
-At the bottom of the window choose the format **Machine-readable JSON**. The period can be left as all time: the previous year is used for the comparison on the messages card. By default Telegram saves the export to `Downloads/Telegram Desktop/DataExport_<date>`.
+Select **Machine-readable JSON**. Keep the full date range to compare consecutive years. Telegram normally saves the folder in `Downloads/Telegram Desktop/DataExport_<date>`.
 
 ## Loading the export
 
-The export is a folder:
+Example export folder
 
 ```
 DataExport_2026-12-08/
@@ -110,24 +103,24 @@ If the export has no account information, the owner is guessed as the person who
 Cards without data are skipped, so the set can be shorter.
 
 <p>
-  <img src="../images/en-01.webp" width="140" alt="1">
-  <img src="../images/en-02.webp" width="140" alt="2">
-  <img src="../images/en-03.webp" width="140" alt="3">
-  <img src="../images/en-04.webp" width="140" alt="4">
-  <img src="../images/en-05.webp" width="140" alt="5">
-  <img src="../images/en-06.webp" width="140" alt="6">
-  <img src="../images/en-07.webp" width="140" alt="7">
-  <img src="../images/en-08.webp" width="140" alt="8">
-  <img src="../images/en-09.webp" width="140" alt="9">
-  <img src="../images/en-10.webp" width="140" alt="10">
-  <img src="../images/en-11.webp" width="140" alt="11">
-  <img src="../images/en-12.webp" width="140" alt="12">
-  <img src="../images/en-13.webp" width="140" alt="13">
+  <img src="../images/en-01.webp" width="140" alt="Cover">
+  <img src="../images/en-02.webp" width="140" alt="Messages">
+  <img src="../images/en-03.webp" width="140" alt="Months">
+  <img src="../images/en-04.webp" width="140" alt="Streak">
+  <img src="../images/en-05.webp" width="140" alt="Person of the year">
+  <img src="../images/en-06.webp" width="140" alt="Top chats">
+  <img src="../images/en-07.webp" width="140" alt="Voice and calls">
+  <img src="../images/en-08.webp" width="140" alt="Word of the year">
+  <img src="../images/en-09.webp" width="140" alt="Little habits">
+  <img src="../images/en-10.webp" width="140" alt="Emoji">
+  <img src="../images/en-11.webp" width="140" alt="Groups">
+  <img src="../images/en-12.webp" width="140" alt="Summary">
+  <img src="../images/en-13.webp" width="140" alt="The full picture">
 </p>
 
 ## Years
 
-The four most recent years with your messages are shown as buttons at the top, older ones are in the "Older" list.
+Use the buttons at the top to switch between the four most recent years with messages. For earlier years, select **Older**.
 
 ## Photos
 
@@ -135,7 +128,10 @@ Telegram doesn't export other people's profile photos. The **Photos** button ope
 
 ## Anonymous mode
 
-The **Anonymous** button blurs the names of other people and groups, the letters on their avatars and the photos added by hand. Chat names are also dropped from the sentences. Your own name, username and avatar stay. The setting is remembered.
+The **Anonymous** button blurs the names of other people and groups, the letters on their avatars and the photos added by hand. Chat names are also dropped from the sentences. The browser remembers this setting.
+
+> [!IMPORTANT]
+> Your own name, username and profile photo remain visible. Review the cards before sharing them.
 
 <p>
   <img src="../images/en-anonymous.webp" width="200" alt="Anonymous mode">
@@ -151,26 +147,26 @@ The page and the cards are available in English and Russian, the switch is in th
 
 ## How the numbers are counted
 
-- only your own messages count towards messages, words, months and habits, forwarded messages are not your writing and are skipped;
-- a conversation starts after six hours of silence, the one who writes first starts it;
-- reply speed is the median gap before an answer in personal chats, answers later than twelve hours are not counted;
-- the longest reply and the longest wait have no limit, so being left on read for months counts too;
-- the daily routine treats the time before 05:00 as the previous day, so a message at 2 am ends the evening instead of starting the morning;
-- night means from midnight to 6 am;
-- top words skip prepositions, pronouns, conjunctions and filler words in Russian and English, all kinds of "hahaha" are counted as one word;
-- swear words are matched by their roots and shown with one letter replaced by an asterisk;
-- a new chat is a personal chat whose first message is in the selected year.
+- Only your own messages count towards messages, words, months and habits, forwarded messages are not your writing and are skipped.
+- A conversation starts after six hours of silence, the one who writes first starts it.
+- Reply speed is the median gap before an answer in personal chats, answers later than twelve hours are not counted.
+- The longest reply time and the longest wait include gaps of any length, even months.
+- The daily routine treats the time before 05:00 as the previous day, so a message at 2 am ends the evening instead of starting the morning.
+- Night means from midnight to 6 am.
+- Top words skip prepositions, pronouns, conjunctions and filler words in Russian and English, all kinds of "hahaha" are counted as one word.
+- Swear words are matched by their roots and shown with one letter replaced by an asterisk.
+- A new chat is a personal chat whose first message is in the selected year.
 
 ## Limitations
 
-- other people's profile photos are not in the export, see [Photos](#photos);
-- premium emoji are exported only as the regular emoji they replace, without the picture or its id, so they are counted but drawn as regular emoji;
-- with **Only my messages** turned on for groups the export has no messages of other members, and the groups card shows only your own numbers;
-- the export can't be made from a phone.
+- Other people's profile photos are not in the export, see [Photos](#photos).
+- Premium emoji are exported only as the regular emoji they replace, without the picture or its id, so they are counted but drawn as regular emoji.
+- With **Only my messages** turned on for groups the export has no messages of other members, and the groups card shows only your own numbers.
+- The export can't be made from a phone.
 
 ## Privacy
 
-The export is read by the browser and never leaves your device: there is no server and no analytics. The page loads only the fonts from Google Fonts and the emoji pictures from jsDelivr.
+Your browser processes the export locally. The app uses no analytics. It loads fonts from Google Fonts and emoji images from jsDelivr.
 
 ## Project structure
 
