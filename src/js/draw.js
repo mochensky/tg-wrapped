@@ -225,6 +225,10 @@
       ctx.restore();
     }
 
+    site(address) {
+      this.text(address, W / 2, H - 30, { size: 28, weight: 600, color: this.soft(0.55) });
+    }
+
     tag(owner, year) {
       const label = `${owner.username ? `@${owner.username}` : owner.name} · ${year}`;
       const width = Math.min(W - 2 * M, 64 + 20 + this.measure(label, 32, 600) + 44);

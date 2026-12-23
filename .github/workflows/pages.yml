@@ -37,6 +37,7 @@ jobs:
           mkdir -p _site
           cp dist/tg-wrapped.html _site/index.html
           cp dist/tg-wrapped.html _site/tg-wrapped.html
+          cp src/og.jpg _site/og.jpg
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

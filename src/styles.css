@@ -98,6 +98,16 @@ button { font: inherit; color: inherit; }
 
 .dropzone.is-over { border-color: var(--ink); background: rgba(110, 198, 255, 0.08); }
 .dropzone__hint { color: var(--muted); font-size: 14px; }
+.phone-note {
+  display: none;
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255, 213, 79, 0.14);
+  color: #ffe08a;
+  font-size: 15px;
+}
+
 .howto {
   margin-top: 22px;
   text-align: left;
@@ -138,6 +148,7 @@ button { font: inherit; color: inherit; }
   border-radius: 16px;
   background: rgba(255, 80, 80, 0.14);
   color: #ffb4b4;
+  white-space: pre-line;
   font-size: 15px;
 }
 
@@ -243,6 +254,10 @@ button { font: inherit; color: inherit; }
 }
 
 .link--center { font-size: 14px; }
+@media (max-width: 520px), (hover: none) and (pointer: coarse) {
+  .phone-note { display: block; }
+}
+
 @media (max-width: 520px) {
   .viewer { padding: 6px 8px 10px; gap: 8px; }
   .frame, .frame canvas { border-radius: 14px; }
@@ -300,6 +315,21 @@ button { font: inherit; color: inherit; }
 .photos__header h2 { margin: 0; font: 800 20px/1.2 var(--display); color: var(--ink); }
 .photos__note { margin: 10px 0 16px; color: var(--muted); font-size: 14px; }
 .photos__list { list-style: none; margin: 0; padding: 0; }
+
+.save { max-height: calc(100% - 24px); }
+.save__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-weight: 700; font-size: 15px; }
+.save__row .link { font-size: 14px; font-weight: 500; }
+.save__cards { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 10px; }
+.save__card { padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; opacity: 0.3; }
+.save__card canvas { display: block; width: 100%; border-radius: 8px; }
+.save__card[aria-pressed='true'] { opacity: 1; box-shadow: 0 0 0 2px var(--ink); }
+.save__option { margin-top: 16px; }
+.save__option .years { flex-wrap: wrap; }
+.save__option small { display: block; margin-top: 6px; color: var(--muted); }
+.save__label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 14px; }
+.save__check { cursor: pointer; }
+.save__check input { width: 20px; height: 20px; accent-color: #2aabee; }
+.save__submit { width: 100%; margin-top: 18px; }
 
 .peer { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
 .peer + .peer { border-top: 1px solid rgba(255, 255, 255, 0.07); }

@@ -1,9 +1,14 @@
 'use strict';
 
 (() => {
-  const { h, peerColor, initials, i18n, loader, stats: statsModule, cards: cardsModule } = TGW;
+  const { h, peerColor, initials, i18n, loader, stats: statsModule, cards: cardsModule, exporter } = TGW;
   const { W, H, THEMES, Painter, loadFonts } = TGW.draw;
   const { loadEmoji } = TGW.emoji;
+
+  const SITE = 'mochensky.github.io/tg-wrapped';
+
+  const SAVE_CHOICES = { mode: ['zip', 'files', 'collage'], format: ['png', 'jpg', 'webp'], width: [1080, 720] };
+  const SAVE_KEY = 'tgw-save';
 
   const $ = (id) => document.getElementById(id);
   const ui = () => i18n.L.ui;
@@ -23,6 +28,8 @@
     assets: null,
     peerPhotos: new Map(),
     peerTarget: null,
+    save: loadSaveSettings(),
+    unselected: new Set(),
   };
 
   function show(name) {
@@ -174,7 +181,9 @@
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
-      card.draw(new Painter(canvas.getContext('2d'), state.assets, card.theme, { anonymous: state.anonymous }));
+      const painter = new Painter(canvas.getContext('2d'), state.assets, card.theme, { anonymous: state.anonymous });
+      card.draw(painter);
+      if (state.save.site) painter.site(SITE);
       return { id: card.id, canvas };
     });
   }
@@ -261,8 +270,12 @@
     $('next').addEventListener('click', () => step(1));
     $('prev-button').addEventListener('click', () => step(-1));
     $('next-button').addEventListener('click', () => step(1));
-    $('save-one').addEventListener('click', () => saveSlide(state.index));
-    $('save-all').addEventListener('click', saveAll);
+    $('save-one').addEventListener('click', saveCurrent);
+    $('open-save').addEventListener('click', openSave);
+    $('close-save').addEventListener('click', () => $('save-dialog').close());
+    $('save-toggle-all').addEventListener('click', toggleAllCards);
+    $('save-site').addEventListener('change', toggleSite);
+    $('save-submit').addEventListener('click', saveSelected);
     $('change-avatar').addEventListener('click', () => $('avatar-input').click());
     $('back').addEventListener('click', reset);
     $('anonymous').addEventListener('click', toggleAnonymous);
@@ -274,7 +287,7 @@
     });
 
     document.addEventListener('keydown', (event) => {
-      if (screens.viewer.hidden) return;
+      if (screens.viewer.hidden || document.querySelector('dialog[open]')) return;
       if (event.key === 'ArrowRight' || event.key === ' ') step(1);
       else if (event.key === 'ArrowLeft') step(-1);
       else return;
@@ -343,29 +356,134 @@
     $('years').replaceChildren(...parts);
   }
 
-  function saveSlide(index) {
-    const slide = state.slides[index];
-    return new Promise((resolve) => slide.canvas.toBlob((blob) => {
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `telegram-${state.year}-${String(index + 1).padStart(2, '0')}.png`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 2000);
-      resolve();
-    }, 'image/png'));
-  }
-
-  async function saveAll() {
-    const button = $('save-all');
-    button.disabled = true;
-    for (let i = 0; i < state.slides.length; i++) {
-      button.textContent = ui().saving(i + 1, state.slides.length);
-      await saveSlide(i);
-      await new Promise((r) => setTimeout(r, 350));
+  function loadSaveSettings() {
+    const settings = { mode: 'zip', format: 'png', width: 1080, site: true };
+    try {
+      const stored = JSON.parse(localStorage.getItem(SAVE_KEY)) || {};
+      for (const [key, choices] of Object.entries(SAVE_CHOICES)) if (choices.includes(stored[key])) settings[key] = stored[key];
+      if (typeof stored.site === 'boolean') settings.site = stored.site;
+    } catch {
+      localStorage.removeItem(SAVE_KEY);
     }
 
-    button.textContent = ui().downloadAll;
+    return settings;
+  }
+
+  function changeSaveSettings(changes) {
+    Object.assign(state.save, changes);
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state.save));
+    renderSaveDialog();
+  }
+
+  const selectedSlides = () => state.slides
+    .map((slide, i) => ({ ...slide, number: i + 1 }))
+    .filter((slide) => !state.unselected.has(slide.id));
+
+  function openSave() {
+    $('save-error').hidden = true;
+    renderSaveCards();
+    renderSaveDialog();
+    $('save-dialog').showModal();
+  }
+
+  function renderSaveCards() {
+    $('save-cards').replaceChildren(...state.slides.map((slide, i) => {
+      const preview = document.createElement('canvas');
+      preview.width = 144;
+      preview.height = 256;
+      const ctx = preview.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(slide.canvas, 0, 0, preview.width, preview.height);
+      return h('button', {
+        type: 'button',
+        class: 'save__card',
+        'aria-label': String(i + 1),
+        'aria-pressed': String(!state.unselected.has(slide.id)),
+        onclick: (event) => {
+          if (!state.unselected.delete(slide.id)) state.unselected.add(slide.id);
+          event.currentTarget.setAttribute('aria-pressed', String(!state.unselected.has(slide.id)));
+          renderSaveDialog();
+        },
+      }, preview);
+    }));
+  }
+
+  function renderSaveDialog() {
+    const strings = ui();
+    const selected = selectedSlides().length;
+    const total = state.slides.length;
+    $('save-count').textContent = strings.saveCards(selected, total);
+    $('save-toggle-all').textContent = selected === total ? strings.selectNone : strings.selectAll;
+    $('save-site').checked = state.save.site;
+    $('save-submit').textContent = strings.saveButton;
+    $('save-submit').disabled = !selected;
+
+    const labels = {
+      mode: [strings.saveMode, (value) => strings.modes[value]],
+      format: [strings.saveFormat, (value) => value.toUpperCase()],
+      width: [strings.saveSize, (value) => `${value}×${(value * H) / W}`],
+    };
+    $('save-options').replaceChildren(...Object.entries(labels).map(([key, [title, label]]) => h('div', { class: 'save__option' },
+      h('span', { class: 'save__label' }, title),
+      h('div', { class: 'years', role: 'group', 'aria-label': title }, SAVE_CHOICES[key].map((value) => h('button', {
+        type: 'button',
+        class: value === state.save[key] ? 'is-active' : '',
+        'aria-pressed': String(value === state.save[key]),
+        onclick: () => {
+          changeSaveSettings({ [key]: value });
+          $('save-options').querySelector(`[data-choice="${key}-${value}"]`).focus();
+        },
+        'data-choice': `${key}-${value}`,
+      }, label(value)))),
+      key === 'width' && state.save.mode === 'collage' ? h('small', null, strings.collageNote) : null)));
+  }
+
+  function toggleAllCards() {
+    const everySelected = !state.unselected.size;
+    state.unselected = new Set(everySelected ? state.slides.map((slide) => slide.id) : []);
+    renderSaveCards();
+    renderSaveDialog();
+  }
+
+  function toggleSite(event) {
+    changeSaveSettings({ site: event.target.checked });
+    drawSlides();
+    showSlide(state.index);
+    renderSaveCards();
+  }
+
+  async function saveCurrent() {
+    const button = $('save-one');
+    button.disabled = true;
+    try {
+      const slide = { ...state.slides[state.index], number: state.index + 1 };
+      await exporter.save([slide], { ...state.save, mode: 'files', year: state.year });
+    } catch (error) {
+      console.error(error);
+      openSave();
+      showSaveError();
+    }
+
     button.disabled = false;
+  }
+
+  async function saveSelected() {
+    const button = $('save-submit');
+    button.disabled = true;
+    $('save-error').hidden = true;
+    try {
+      await exporter.save(selectedSlides(), { ...state.save, year: state.year }, (i, total) => { button.textContent = ui().saving(i, total); });
+    } catch (error) {
+      console.error(error);
+      showSaveError();
+    }
+
+    renderSaveDialog();
+  }
+
+  function showSaveError() {
+    $('save-error').textContent = ui().saveFailed;
+    $('save-error').hidden = false;
   }
 
   function toggleAnonymous() {
@@ -401,6 +519,7 @@
     if (state.avatarUrl) URL.revokeObjectURL(state.avatarUrl);
     for (const photo of state.peerPhotos.values()) URL.revokeObjectURL(photo.url);
     state.peerPhotos.clear();
+    state.unselected.clear();
     Object.assign(state, { archive: null, owner: null, years: [], year: null, stats: null, avatarUrl: null, cards: null, assets: null, slides: [], index: 0 });
     $('file-input').value = '';
     $('folder-input').value = '';

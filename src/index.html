@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <title>tg-wrapped</title>
+  <meta name="description" content="Карточки про ваш год в Telegram: человек года, топ переписок, слово и эмодзи года. Всё считается в браузере, переписка никуда не уходит.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="tg-wrapped">
+  <meta property="og:title" content="Ваш год в Telegram">
+  <meta property="og:description" content="Карточки про ваш год в Telegram: человек года, топ переписок, слово и эмодзи года. Всё считается в браузере, переписка никуда не уходит.">
+  <meta property="og:url" content="https://mochensky.github.io/tg-wrapped/">
+  <meta property="og:image" content="https://mochensky.github.io/tg-wrapped/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;800&display=swap">
@@ -19,6 +29,8 @@
       <p class="intake__kicker">Telegram</p>
       <h1 class="intake__title" data-i18n-html="title"></h1>
       <p class="intake__lead" data-i18n="lead"></p>
+
+      <p class="phone-note" data-i18n="phoneNote"></p>
 
       <div class="dropzone" id="dropzone">
         <button type="button" class="pill pill--light" id="pick-folder" data-i18n="chooseFolder"></button>
@@ -85,7 +97,7 @@
         <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg>
       </button>
     </footer>
-    <button type="button" class="link link--center" id="save-all" data-i18n="downloadAll"></button>
+    <button type="button" class="link link--center" id="open-save" data-i18n="openSave"></button>
   </section>
 
   <dialog class="photos" id="photos-dialog">
@@ -99,6 +111,27 @@
     <ul class="photos__list" id="photos-list"></ul>
   </dialog>
 
+  <dialog class="photos save" id="save-dialog">
+    <header class="photos__header">
+      <h2 data-i18n="saveTitle"></h2>
+      <button type="button" class="icon-button" id="close-save" data-i18n-aria="close">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/></svg>
+      </button>
+    </header>
+    <div class="save__row">
+      <span id="save-count"></span>
+      <button type="button" class="link" id="save-toggle-all"></button>
+    </div>
+    <div class="save__cards" id="save-cards"></div>
+    <div id="save-options"></div>
+    <label class="save__row save__check">
+      <span data-i18n="siteOnCards"></span>
+      <input type="checkbox" id="save-site">
+    </label>
+    <p class="error" id="save-error" role="alert" hidden></p>
+    <button type="button" class="pill pill--light save__submit" id="save-submit"></button>
+  </dialog>
+
   <input type="file" id="avatar-input" accept="image/*" hidden>
   <input type="file" id="peer-input" accept="image/*" hidden>
 
@@ -106,10 +139,12 @@
   <script src="js/i18n.js"></script>
   <script src="js/emoji.js"></script>
   <script src="js/text.js"></script>
+  <script src="js/stream.js"></script>
   <script src="js/loader.js"></script>
   <script src="js/stats.js"></script>
   <script src="js/draw.js"></script>
   <script src="js/cards.js"></script>
+  <script src="js/export.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

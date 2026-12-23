@@ -2,6 +2,9 @@
 
 (() => {
   const { nextFrame } = TGW;
+  const { parseLargeJson } = TGW.stream;
+
+  const LARGE_FILE = 100 * 1024 * 1024;
 
   const SKIPPED_DIRS = new Set(['chats', 'files', 'photos', 'video_files', 'voice_messages',
     'round_video_messages', 'stickers', 'animations', 'audio_files', 'stories', 'contacts', 'css', 'js', 'images']);
@@ -66,9 +69,12 @@
       await nextFrame();
       let data;
       try {
-        data = JSON.parse(await file.text());
-      } catch {
-        archive.skipped.push(TGW.i18n.L.ui.notJson(file.name));
+        data = file.size < LARGE_FILE
+          ? JSON.parse(await file.text())
+          : await parseLargeJson(file, (done) => onProgress(TGW.i18n.L.ui.readingLarge(file.name, Math.round(done * 100), formatSize(file.size))));
+      } catch (error) {
+        console.error(error);
+        archive.skipped.push(error instanceof SyntaxError ? TGW.i18n.L.ui.notJson(file.name) : TGW.i18n.L.ui.unreadable(file.name));
         continue;
       }
 
@@ -77,7 +83,7 @@
 
     const chats = [...archive.chats.values()];
     if (!chats.length) {
-      throw new Error(TGW.i18n.L.ui.noChats);
+      throw new Error([TGW.i18n.L.ui.noChats, ...archive.skipped].join('\n'));
     }
 
     return {

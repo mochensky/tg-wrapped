@@ -507,7 +507,7 @@
           const y = 1340 + Math.floor(i / 2) * 210;
           p.text(label, x, y, { size: 36, weight: 600, align: 'left', color: p.soft(0.7) });
           if (/\p{Extended_Pictographic}/u.test(value)) p.emoji(value, x, y + 24, 96);
-          else p.text(value, x, y + 100, { size: 76, weight: 800, display: true, align: 'left', maxWidth: W / 2 - M - 20 });
+          else p.text(value, x, y + 100, { size: p.fitSize(value, 76, 800, W / 2 - M - 20, { display: true }), weight: 800, display: true, align: 'left' });
         });
 
         if (owner.username) p.text(`@${owner.username}`, CX, H - 90, { size: 36, weight: 600, color: p.soft(0.7) });
