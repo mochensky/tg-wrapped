@@ -1,9 +1,8 @@
 # tg-wrapped
 
-A year in review for [Telegram](https://telegram.org). [tg-wrapped](https://mochensky.github.io/tg-wrapped/) turns your Telegram Desktop export into up to 13 story cards showing who you talked to most, your busiest days and your favorite words and emoji.
+![tg-wrapped](../images/en-banner.webp)
 
-> [!NOTE]
-> This is an unofficial project with no affiliation to Telegram. Your export stays on your device.
+A year in review for [Telegram](https://telegram.org). [tg-wrapped](https://mochensky.github.io/tg-wrapped/) turns your Telegram Desktop export into up to 13 story cards showing who you talked to most, your busiest days and your favorite words and emoji.
 
 ## Contents
 
@@ -36,7 +35,7 @@ A year in review for [Telegram](https://telegram.org). [tg-wrapped](https://moch
 - **Profile photos** - use your name, username and photo from the export and add photos for contacts and groups.
 - **Anonymous mode** - blur the names and photos of other people and groups before sharing.
 - **Word rankings** - the profanity filter replaces one letter in each flagged word with an asterisk.
-- **Downloads** - save one card or the full set as 1080×1920 PNG images.
+- **Downloads** - save one card, a ZIP archive, separate files or a collage in PNG, JPG or WebP.
 - **Local use** - run the app from a single HTML file.
 
 ## Quick start
@@ -44,7 +43,7 @@ A year in review for [Telegram](https://telegram.org). [tg-wrapped](https://moch
 1. In Telegram Desktop, go to **Settings → Advanced → Export Telegram data**.
 2. Select **Account information** and **Personal chats**. Choose **Machine-readable JSON** and start the export.
 3. [Open tg-wrapped](https://mochensky.github.io/tg-wrapped/), click **Choose export folder** and select the folder containing `result.json`.
-4. Pick a year, review the cards and click **Download card** or **download all cards**.
+4. Pick a year, review the cards and click **Download card** or **all cards and settings**.
 
 ## Exporting your data
 
@@ -144,7 +143,16 @@ The page and the cards are available in English and Russian, the switch is in th
 
 ## Saving
 
-**Download card** saves the current card, **download all cards** saves all of them. Files are named by the slide number: `telegram-2026-01.png`, `telegram-2026-02.png` and so on. The browser may ask for permission to download several files.
+**Download card** saves the current card. **all cards and settings** opens a window where you pick the cards and how to save them.
+
+| Setting | Options |
+|---|---|
+| Save as | ZIP archive, separate files or one collage |
+| Format | PNG, JPG or WebP |
+| Card size | 1080×1920 or 720×1280, cards in a collage are half the selected size |
+| Site address on the cards | a small line at the bottom of each card, on by default |
+
+The browser remembers these settings, and **Download card** uses the same format and size. Files are named by the slide number: `telegram-2026-01.png`, `telegram-2026-02.png` and so on. When saving separate files, the browser may ask for permission to download several of them. A browser that can't save WebP saves PNG instead.
 
 ## How the numbers are counted
 
@@ -164,6 +172,7 @@ The page and the cards are available in English and Russian, the switch is in th
 - Premium emoji are exported only as the regular emoji they replace, without the picture or its id, so they are counted but drawn as regular emoji.
 - With **Only my messages** turned on for groups the export has no messages of other members, and the groups card shows only your own numbers.
 - The export can't be made from a phone.
+- Exports over 100 MB are read in parts, so files larger than 500 MB open too. The limit is the memory of your computer.
 
 ## Privacy
 
@@ -208,11 +217,14 @@ The workflow in `.github/workflows/pages.yml` builds the page on every push to `
 │   │   ├── cards.js       - card layouts
 │   │   ├── draw.js        - canvas rendering, text, backgrounds, blur and avatars
 │   │   ├── emoji.js       - Apple emoji images for the canvas
+│   │   ├── export.js      - saving images, ZIP archive and collage
 │   │   ├── i18n.js        - English and Russian translations and formatting
 │   │   ├── loader.js      - file and folder loading, merging exports
 │   │   ├── stats.js       - yearly statistics
+│   │   ├── stream.js      - reading large exports in parts
 │   │   ├── text.js        - message text, word counts, profanity filter and emoji
 │   │   └── util.js        - DOM helpers
+│   ├── og.jpg             - link preview image
 │   ├── index.html         - page markup
 │   └── styles.css         - styles
 ├── tools/
